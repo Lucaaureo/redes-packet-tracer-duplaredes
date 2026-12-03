@@ -1,0 +1,20 @@
+enable
+configure terminal
+no ip domain-lookup
+hostname R1
+interface g0/0
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+exit
+interface g0/1
+ ip address 192.168.20.1 255.255.255.0
+ ip helper-address 192.168.10.2
+ no shutdown
+exit
+interface g0/2
+ ip address 10.0.0.1 255.255.255.252
+ no shutdown
+exit
+ip route 192.168.30.0 255.255.255.0 10.0.0.2
+end
+write memory
